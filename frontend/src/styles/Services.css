@@ -1,0 +1,134 @@
+.services {
+  background-color: var(--bg-primary);
+  padding: 8rem 0;
+}
+
+/* HEADER */
+.services-header {
+  max-width: 720px;
+  margin-bottom: 5rem;
+}
+
+.services-header h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.services-header p {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* GRID */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+/* CARD */
+.service-card {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 2.5rem;
+  transition: border-color 0.3s ease;
+}
+
+.service-card:hover {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+.service-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.service-card p {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* LINK */
+.service-link {
+  display: inline-block;
+  margin-top: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.service-link:hover {
+  opacity: 0.8;
+}
+.services {
+  background-color: var(--bg-primary);
+  padding: 8rem 0;
+}
+
+/* HEADER */
+.services-header {
+  max-width: 720px;
+  margin-bottom: 5rem;
+}
+
+.services-header h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.services-header p {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* GRID */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+/* CARD */
+.service-card {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 2.5rem;
+  transition: border-color 0.3s ease;
+}
+
+.service-card:hover {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+.service-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.service-card p {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* LINK */
+.service-link {
+  display: inline-block;
+  margin-top: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.service-link:hover {
+  opacity: 0.8;
+}

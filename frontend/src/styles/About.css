@@ -1,0 +1,55 @@
+.about {
+  background-color: var(--bg-primary);
+  padding: 8rem 0;
+}
+
+/* HERO TEXT */
+.about-heading {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  max-width: 900px;
+}
+
+/* INTRO PARAGRAPH */
+.about-intro {
+  margin-top: 2.5rem;
+  max-width: 700px;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* TWO-COLUMN PHILOSOPHY */
+.about-grid {
+  margin-top: 6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 4rem;
+}
+
+.about-grid h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about-grid p {
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* FOOTER STATEMENT */
+.about-footer {
+  margin-top: 7rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-footer p {
+  max-width: 700px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}

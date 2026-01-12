@@ -1,0 +1,48 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content span {
+  color: var(--accent);
+}
+
+.hero-content p {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.hero-actions {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.testimonials {
+  text-align: center;
+}
+
+.testimonials blockquote {
+  margin-top: 3rem;
+  font-size: 1.1rem;
+}
+
+.testimonials span {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.final-cta {
+  text-align: center;
+}
