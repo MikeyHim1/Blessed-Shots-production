@@ -1,29 +1,22 @@
-import authService from "./authService";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
-const API_BASE_URL = import.meta.env.API_BASE_URL
-
-async function request(path, { method = "GET", body, headers = {} } = {}) {
-  const token = await authService.getIdToken();
-
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+export async function apiFetch(path, { token, method = "GET", body } = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers: {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...headers,
     },
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  const contentType = res.headers.get("content-type") || "";
-  const data = contentType.includes("application/json") ? await res.json() : null;
+  const isJson = res.headers.get("content-type")?.includes("application/json");
+  const data = isJson ? await res.json().catch(() => null) : null;
 
   if (!res.ok) {
-    const message = data?.message || `Request failed with status ${res.status}`;
-    throw new Error(message);
+    const msg = data?.message || data?.error || `HTTP ${res.status}`;
+    throw new Error(msg);
   }
 
   return data;
 }
-
-export default { request };

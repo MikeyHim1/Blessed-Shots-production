@@ -2,11 +2,6 @@ import { Link } from "react-router-dom";
 import testimonials from "../../data/testimonials";
 //import "../styles/Home.css";
 
-import { auth } from "../../services/firebase";
-
-console.log("Firebase auth instance:", auth);
-
-
 const Home = () => {
   return (
     <>
