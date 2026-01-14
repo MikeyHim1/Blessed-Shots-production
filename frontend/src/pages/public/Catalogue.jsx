@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import catalogue from "../data/catalogue";
-import "../styles/catalogue.css";
+import catalogue from "../../data/catalogue";
+//import "../styles/catalogue.css";
 
 const Catalogue = () => {
   return (

@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
-import catalogue from "../data/catalogue";
+import catalogue from "../../data/catalogue";
 import { useState, useEffect } from "react";
-import "../styles/projectdetail.css";
+//import "../styles/projectdetail.css";
 
 const ProjectDetail = () => {
   const { slug } = useParams();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/booking.css";
+//import "../styles/booking.css";
 
 const Booking = () => {
   const [form, setForm] = useState({

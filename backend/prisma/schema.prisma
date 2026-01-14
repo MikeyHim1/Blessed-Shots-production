@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CREATOR
+  VIEWER
+}
+
+enum ContentStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum AccessType {
+  FREE
+  PAID
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id          String   @id @default(cuid())
+  firebaseUid String   @unique
+  email       String   @unique
+  role        Role     @default(VIEWER)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  creator     Creator?
+
+  // Purchases this user made as a buyer
+  purchases   Transaction[] @relation("BuyerTransactions")
+
+  // Content this user uploaded as a creator (when role=CREATOR)
+  contents    Content[]     @relation("CreatorContents")
+}
+
+model Creator {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  isApproved  Boolean  @default(false)
+
+  // Payout details (manual payout MVP)
+  payoutPhone String?
+  payoutName  String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Content {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  description String?
+  type        String        // "video" | "audio" (MVP keep flexible)
+
+  // Pricing rules
+  priceKES    Int           @default(100) // minimum enforced in API validators
+  access      AccessType    @default(PAID)
+
+  // Publishing workflow
+  status      ContentStatus @default(DRAFT)
+
+  // Vimeo / media references
+  vimeoId     String?
+  videoUrl    String?
+
+  // Creator relationship (points to User)
+  creatorId   String
+  creator     User          @relation("CreatorContents", fields: [creatorId], references: [id], onDelete: Cascade)
+
+  transactions Transaction[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Transaction {
+  id                String            @id @default(cuid())
+
+  // Payment provider reference (Paystack reference)
+  reference         String            @unique
+
+  status            TransactionStatus @default(PENDING)
+
+  // Amounts are stored as integers (KES) for safety
+  amountKES         Int
+  platformFeeKES    Int
+  creatorEarningKES Int
+
+  // What was purchased
+  contentId         String
+  content           Content           @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  // Who bought it
+  buyerId           String
+  buyer             User              @relation("BuyerTransactions", fields: [buyerId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

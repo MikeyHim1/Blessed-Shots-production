@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import servicesData from "../data/servicesData";
-import "../styles/services.css";
+import servicesData from "../../data/servicesData";
+//import "../../styles/service.css";
 
 const ServiceDetail = () => {
   const { slug } = useParams();
