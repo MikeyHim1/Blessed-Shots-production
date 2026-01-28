@@ -74,10 +74,6 @@ async function createDraftContent(userId, payload) {
   const { slug, title, description, type, priceKES, access, vimeoId, videoUrl } =
     payload;
 
-  // IMPORTANT (MVP UX):
-  // Do NOT require a media source at draft creation time.
-  // Creators can save draft metadata first, then add Vimeo/video URL later.
-
   return prisma.content.create({
     data: {
       slug,

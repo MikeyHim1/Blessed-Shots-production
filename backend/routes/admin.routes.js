@@ -3,7 +3,6 @@ const router = require("express").Router();
 
 const { verifyFirebaseToken } = require("../middleware/authMiddleware");
 const { attachUser, requireRole } = require("../middleware/rbacMiddleware");
-
 const adminController = require("../controllers/admin.controller");
 
 /**
@@ -23,7 +22,7 @@ router.get(
   }
 );
 
-// MVP KPI endpoint (counts only, no fancy charts yet)
+// KPI endpoint (counts only)
 router.get(
   "/kpis",
   verifyFirebaseToken,
@@ -41,6 +40,42 @@ router.get(
   adminController.listUsers
 );
 
+// List creators pending approval
+router.get(
+  "/creators/pending",
+  verifyFirebaseToken,
+  attachUser,
+  requireRole("ADMIN"),
+  adminController.listPendingCreators
+);
+
+// Approve a creator
+router.patch(
+  "/creators/:id/approve",
+  verifyFirebaseToken,
+  attachUser,
+  requireRole("ADMIN"),
+  adminController.approveCreator
+);
+
+// List content pending moderation ✅ NEW
+router.get(
+  "/content/pending",
+  verifyFirebaseToken,
+  attachUser,
+  requireRole("ADMIN"),
+  adminController.listPendingContent
+);
+
+// Approve / reject / archive content (moderation)
+router.patch(
+  "/content/:id/status",
+  verifyFirebaseToken,
+  attachUser,
+  requireRole("ADMIN"),
+  adminController.updateContentStatus
+);
+
 // Change a user role (make creator, revoke creator, etc.)
 router.patch(
   "/users/:id/role",
@@ -48,15 +83,6 @@ router.patch(
   attachUser,
   requireRole("ADMIN"),
   adminController.updateUserRole
-);
-
-// Approve / reject content (moderation)
-router.patch(
-  "/content/:id/status",
-  verifyFirebaseToken,
-  attachUser,
-  requireRole("ADMIN"),
-  adminController.updateContentStatus
 );
 
 module.exports = router;

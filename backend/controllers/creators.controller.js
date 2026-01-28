@@ -1,16 +1,25 @@
+const creatorService = require("../services/creatorService");
+
 /**
- * CREATOR CONTROLLER (MVP - Week 1/2)
- * For now we only expose a "ping" endpoint to confirm:
- * - Firebase token verification works
- * - User was synced into Prisma
- * - RBAC is enforcing CREATOR/ADMIN access
+ * CREATOR CONTROLLER (MVP)
+ * - ping: confirm auth + attachUser + RBAC works
+ * - apply: authenticated users can apply to become creators (idempotent)
  */
 
 function ping(req, res) {
   return res.json({
     ok: true,
-    user: req.user, // { id, email, role, firebaseUid }
+    user: req.user,
   });
 }
+// POST /creators/apply
+async function apply(req, res, next) {
+  try {
+    const creator = await creatorService.applyForCreator(req.user.id, req.body);
+    return res.status(201).json({ creator });
+  } catch (err) {
+    next(err);
+  }
+}
 
-module.exports = { ping };
+module.exports = { ping, apply };

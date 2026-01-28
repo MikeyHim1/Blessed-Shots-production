@@ -1,9 +1,7 @@
 const contentService = require("../services/contentService");
 const { validateCreateContent, validateUpdateContent } = require("../utils/validators");
 
-/**
- * Public endpoints: list + detail (PUBLISHED only)
- */
+//public endpoints (published pekee)
 async function listPublic(req, res, next) {
   try {
     const items = await contentService.listPublishedContent();
@@ -24,9 +22,7 @@ async function getPublicBySlug(req, res, next) {
   }
 }
 
-/**
- * Creator endpoints: list mine + create draft + update my draft + submit
- */
+//creator endpoints (listmine, create , update & submit)
 async function listMine(req, res, next) {
   try {
     const items = await contentService.listMyContent(req.user.id);

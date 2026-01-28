@@ -2,6 +2,19 @@ import { Link } from "react-router-dom";
 import testimonials from "../../data/testimonials";
 //import "../styles/Home.css";
 
+import { auth } from "../../services/firebase";
+
+window.__getFirebaseToken = async () => {
+  const user = auth.currentUser;
+  if (!user) {
+    console.log("No user logged in");
+    return;
+  }
+  const token = await user.getIdToken();
+  console.log("FIREBASE ID TOKEN:", token);
+};
+
+
 const Home = () => {
   return (
     <>

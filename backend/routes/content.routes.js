@@ -1,8 +1,8 @@
-// backend/routes/content.routes.js
 const router = require("express").Router();
 
 const { verifyFirebaseToken } = require("../middleware/authMiddleware");
 const { attachUser, requireRole } = require("../middleware/rbacMiddleware");
+const { requireApprovedCreator } = require("../middleware/creatorApproved");
 const contentController = require("../controllers/content.controller");
 
 /**
@@ -21,6 +21,7 @@ router.post(
   verifyFirebaseToken,
   attachUser,
   requireRole("CREATOR", "ADMIN"),
+  requireApprovedCreator,
   contentController.createDraft
 );
 
@@ -29,6 +30,7 @@ router.patch(
   verifyFirebaseToken,
   attachUser,
   requireRole("CREATOR", "ADMIN"),
+  requireApprovedCreator,
   contentController.updateMine
 );
 
@@ -37,6 +39,7 @@ router.post(
   verifyFirebaseToken,
   attachUser,
   requireRole("CREATOR", "ADMIN"),
+  requireApprovedCreator,
   contentController.submit
 );
 

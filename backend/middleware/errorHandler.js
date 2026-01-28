@@ -1,5 +1,3 @@
-// backend/middleware/errorHandler.js
-
 function errorHandler(err, req, res, next) {
   const status = err.statusCode || 500;
 
