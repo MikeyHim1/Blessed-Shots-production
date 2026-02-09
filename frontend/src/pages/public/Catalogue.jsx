@@ -1,4 +1,3 @@
-// frontend/src/pages/public/Catalogue.jsx
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listPublishedContent } from "../../services/contentService";

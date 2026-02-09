@@ -1,0 +1,25 @@
+module.exports = {
+  CONTENT_STATUS: {
+    DRAFT: "DRAFT",
+    PENDING_REVIEW: "PENDING_REVIEW",
+    PUBLISHED: "PUBLISHED",
+    REJECTED: "REJECTED",
+    ARCHIVED: "ARCHIVED",
+  },
+  
+  USER_ROLES: {
+    ADMIN: "ADMIN",
+    CREATOR: "CREATOR",
+    VIEWER: "VIEWER",
+  },
+  
+  CONTENT_TYPES: {
+    VIDEO: "VIDEO",
+    AUDIO: "AUDIO",
+  },
+  
+  CONTENT_ACCESS: {
+    FREE: "FREE",
+    PAID: "PAID",
+  },
+};
