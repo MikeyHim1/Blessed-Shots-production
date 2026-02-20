@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Content" ALTER COLUMN "priceKES" SET DEFAULT 0,
+ALTER COLUMN "access" SET DEFAULT 'FREE';

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { fetchPendingContext, setContentStatus } from "../../services/adminService";
+import { fetchPendingContent, setContentStatus } from "../../services/adminService";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/common/Modal";
 import Button from "../../components/common/Button";
@@ -21,7 +21,7 @@ const ContentModeration = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchPendingContext();
+      const data = await fetchPendingContent();
       setItems(data);
     } catch (err) {
       setError(err.message);

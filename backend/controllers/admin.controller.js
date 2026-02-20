@@ -1,4 +1,3 @@
-// backend/controllers/admin.controller.js
 const { prisma } = require("../config/prismaConfig");
 const creatorService = require("../services/creatorService");
 

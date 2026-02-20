@@ -1,0 +1,399 @@
+/* ─── Page Wrapper ───────────────────────────────── */
+.creators-page {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Header ─────────────────────────────────────── */
+.creators-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.creators-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.25rem;
+}
+
+.creators-subtitle {
+  font-size: 0.9rem;
+  color: #888888;
+  margin: 0;
+}
+
+.creators-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.creators-stat {
+  font-size: 0.875rem;
+  color: #888888;
+}
+
+/* ─── Filters ────────────────────────────────────── */
+.creators-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.creators-filter-btn {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #888888;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.creators-filter-btn:hover {
+  border-color: #3a3a3a;
+  color: #ffffff;
+}
+
+.creators-filter-btn.active {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+.creators-filter-count {
+  background: #2a2a2a;
+  color: #888888;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 18px;
+  text-align: center;
+}
+
+.creators-filter-btn.active .creators-filter-count {
+  background: rgba(124, 58, 237, 0.2);
+  color: #7c3aed;
+}
+
+/* ─── Error ──────────────────────────────────────── */
+.creators-error {
+  background: rgba(230, 57, 70, 0.08);
+  border: 1px solid rgba(230, 57, 70, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #e63946;
+}
+
+/* ─── Table ──────────────────────────────────────── */
+.creators-table-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.creators-table-scroll {
+  overflow-x: auto;
+}
+
+.creators-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.creators-table thead tr {
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.creators-table th {
+  padding: 0.875rem 1.25rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.creators-table tbody tr {
+  border-bottom: 1px solid #222222;
+  transition: background 0.15s;
+}
+
+.creators-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.creators-table tbody tr:hover {
+  background: #222222;
+}
+
+.creators-table td {
+  padding: 0.875rem 1.25rem;
+  color: #cccccc;
+  vertical-align: middle;
+}
+
+.td-email {
+  color: #ffffff !important;
+  font-weight: 500;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-date {
+  color: #888888 !important;
+  white-space: nowrap;
+}
+
+/* ─── Badges ─────────────────────────────────────── */
+.creators-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.creators-badge-approved {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.creators-badge-pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+/* ─── Skeleton ───────────────────────────────────── */
+.creators-row-skeleton {
+  height: 52px;
+  background: linear-gradient(90deg, #1e1e1e 25%, #252525 50%, #1e1e1e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-bottom: 1px solid #222222;
+}
+
+.creators-row-skeleton:last-child {
+  border-bottom: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Empty State ────────────────────────────────── */
+.creators-empty {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #888888;
+  font-size: 0.875rem;
+}
+
+/* ─── Buttons ────────────────────────────────────── */
+.creators-btn-approve {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.creators-btn-approve:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+}
+
+/* ─── Modal (same as AdminDashboard) ─────────────── */
+.creators-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 1rem;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.creators-modal-box {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 440px;
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.creators-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.creators-modal-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.creators-modal-close {
+  background: none;
+  border: none;
+  color: #555555;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.25rem;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.creators-modal-close:hover {
+  color: #ffffff;
+}
+
+.creators-modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.creators-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: #222222;
+  border-radius: 8px;
+}
+
+.creators-detail-label {
+  font-size: 0.8rem;
+  color: #888888;
+}
+
+.creators-detail-value {
+  font-size: 0.85rem;
+  color: #ffffff;
+  font-weight: 500;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creators-confirm-text {
+  font-size: 0.875rem;
+  color: #888888;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.creators-modal-footer {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.creators-btn-cancel {
+  background: #222222;
+  border: 1px solid #2a2a2a;
+  color: #888888;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.creators-btn-cancel:hover {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+.creators-btn-confirm {
+  background: #10b981;
+  border: none;
+  color: #ffffff;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.creators-btn-confirm:hover:not(:disabled) {
+  background: #059669;
+}
+
+.creators-btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .creators-page {
+    padding: 1rem;
+  }
+
+  .creators-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .creators-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+  }
+}

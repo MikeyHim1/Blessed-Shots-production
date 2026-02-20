@@ -34,6 +34,15 @@ router.patch(
   contentController.updateMine
 );
 
+router.delete(
+  "/me/:id",
+  verifyFirebaseToken,
+  attachUser,
+  requireRole("CREATOR", "ADMIN"),
+  requireApprovedCreator,
+  contentController.deleteMine
+);
+
 router.post(
   "/me/:id/submit",
   verifyFirebaseToken,

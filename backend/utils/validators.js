@@ -31,10 +31,17 @@ function validateCreateContent(body) {
   }
 
   let price = 0;
+  
+  // FREE content must be price 0
+  if (access === "FREE") {
+    price = 0;
+  }
+  
+  // PAID content must have price >= 25
   if (access === "PAID") {
     price = toInt(priceKES);
     if (!Number.isFinite(price)) throw badRequest("INVALID_PRICE");
-    if (price < 100) throw badRequest("MIN_PRICE_IS_100");
+    if (price < 25) throw badRequest("MIN_PRICE_IS_25_KES");
   }
 
   return {
@@ -84,7 +91,7 @@ function validateUpdateContent(body) {
       throw badRequest("ACCESS_MUST_BE_FREE_OR_PAID");
     }
     out.access = body.access;
-
+    
     if (body.access === "FREE") {
       out.priceKES = 0;
     }
@@ -93,7 +100,11 @@ function validateUpdateContent(body) {
   if (body.priceKES !== undefined) {
     const price = toInt(body.priceKES);
     if (!Number.isFinite(price)) throw badRequest("INVALID_PRICE");
-    if (price < 100) throw badRequest("MIN_PRICE_IS_100");
+    
+    if (body.access === "PAID" || body.access === undefined) {
+      if (price < 25) throw badRequest("MIN_PRICE_IS_25_KES");
+    }
+    
     out.priceKES = price;
   }
 

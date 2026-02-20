@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listPublishedContent } from "../../services/contentService";
+import "../../styles/Catalogue.css";
 
 const Catalogue = () => {
   const [items, setItems] = useState([]);

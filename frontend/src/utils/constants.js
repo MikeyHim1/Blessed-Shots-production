@@ -15,8 +15,8 @@ export const USER_ROLES = {
 
 // Content Types
 export const CONTENT_TYPES = {
-  VIDEO: "VIDEO",
-  AUDIO: "AUDIO",
+  VIDEO: "video",
+  AUDIO: "audio",
 };
 
 // Content Access
@@ -54,8 +54,8 @@ export const API_ROUTES = {
   ADMIN_USER_ROLE: (id) => `/admin/users/${id}/role`,
 
   // Creator
-  CREATOR_CONTENT: "/creator/content",
-  CREATOR_UPLOAD: "/creator/content",
+  CREATOR_CONTENT: "/creator/my-content",
+  CREATOR_UPLOAD: "/creator/my-content",
   CREATOR_SUBMIT: (id) => `/creator/content/${id}/submit`,
 
   // Public

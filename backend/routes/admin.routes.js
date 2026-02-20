@@ -1,4 +1,3 @@
-// backend/routes/admin.routes.js
 const router = require("express").Router();
 
 const { verifyFirebaseToken } = require("../middleware/authMiddleware");

@@ -74,8 +74,8 @@ model Content {
   type        String        // "video" | "audio" (MVP keep flexible)
 
   // Pricing rules
-  priceKES    Int           @default(100) // minimum enforced in API validators
-  access      AccessType    @default(PAID)
+  priceKES    Int           @default(0) // minimum enforced in API validators
+  access      AccessType    @default(FREE)
 
   // Publishing workflow
   status      ContentStatus @default(DRAFT)
